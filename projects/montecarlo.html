@@ -1,0 +1,199 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="A live localization algorithm I implemented for VEX robotics.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="../css/style.css">
+
+    <title>Monte Carlo Localization | Albert Li</title>
+</head>
+
+<body>
+
+    <div id="header-placeholder"></div>
+
+    <main>
+
+        <section class="content">
+            <p class="text"><a href="../index.html#montecarlo">← Projects</a></p>
+
+            <h1 class="title">Monte Carlo Localization</h1>
+            <p class="text">A live localization algorithm I implemented for VEX robotics.</p>
+            <p class="text">
+                <u><a href="https://github.com/Smeltu/88909A" target="_blank" rel="noopener noreferrer">Robotics Team Code ↗</a></u>
+                <br>
+                <u><a href="https://github.com/paleya/Monte-Carlo-Localization" target="_blank" rel="noopener noreferrer"> Simulation Code ↗</a></u>
+            </p>
+        </section>
+
+
+        <section class="content">
+            <h2 class="header">Abstract</h2>
+            <!-- Brief description of project -->
+            <p class="text">
+                Odometry systems suffer from error accumulation because they lack corrective feedback.
+                Accurate pose estimates are important for reliably navigating autonomously. As such,
+                this project implements Monte Carlo localization (MCL) using a particle-filter approach to
+                continuously update position estimates based on external information. This system was
+                implemented for VEX robotics using distance sensors for the localization and a fusion
+                of wheel rotation and inertial sensors for the odometry. This resulted in consistent
+                position tracking within a few inches after thirty seconds of movement, even without
+                having lateral movement tracked by the odometry sensors. The improvement in pose
+                estimates contributed to my team's undefeated tournament run at the end of
+                our last robotics season.
+            </p>
+        </section>
+
+        <section class="content project-section">
+            <!-- Background on the project, theoretical understanding, etc. -->
+            <h2 class="header">Background</h2>
+            
+            <h3 class="subheader">Odometry</h3>
+            <p class="text">
+                Odometry works to track a robot's position by effectively integrating small changes in
+                the robot position over time. To do this, it combines the change in wheel rotation
+                (magnitude) and the current heading (direction) to construct a movement vector which it
+                then adds to the current position. Repeating this many times per second lets the algorithm
+                approximate the robot position with decent accuracy, though any errors in position will
+                accumulate over time.
+            </p>
+
+            <h3 class="subheader">Monte Carlo Localization</h3>
+            <p class="text">
+                Monte Carlo localization works to correct for the robot's position based on sensor input.
+                It maintains many possible robot positions (particles) simultaneously and resamples them
+                for the particles in likely positions based on sensor measurements. For instance, if a
+                distance sensor measures that there is an object 30 inches away, particles that have
+                an object approximately 30 inches away in the sensor's direction are more likely to be
+                kept and resampled. Over time, particles in incorrect or impossible positions are filtered
+                out, and the particles that remain provide an estimate of the true robot position.
+            </p>
+        </section>
+
+        <section class="content project-section">
+            <!-- More in depth about implementation -->
+            <h2 class="header">Methodology</h2>
+
+            <h3 class="subheader">State Representation</h3>
+            <p class="text">
+                Each particle represents a certain state that the robot can be in. This consists of the
+                position (x, y) and the heading (theta). For simplicity, I assumed that the inertial sensor
+                returns a fairly accurate heading over time. In practice, this is not always the case. However,
+                a basic linear correction to make sure that the sensor doesn't deviate over large angles makes
+                the sensor accurate enough for our purposes. As such, each particle simply maintains the same
+                heading as the inertial sensor reading. Aside from the pose, each particle also maintains a
+                weight to represent how well it matches the sensor readings. The simulation initializes 300
+                particles around a provided starting pose with some small initial noise.
+            </p>
+
+            <h3 class="subheader">Motion Prediction</h3>
+            <p class="text">
+                We can estimate the movement of the robot using the odometry readings. That movement is used to
+                update every particle, albeit with some noise to account for uncertainty in movement. Since in
+                practice the odometry sensors are read much more frequently than the MCL sensors, the
+                displacement is accumulated over ten odometry updates before applying the motion and then filtering
+                with the MCL sensors.
+            </p>
+
+            <h3 class="subheader">Measurement Update</h3>
+            <p class="text">
+                The simulation models the field using line segments and circles. The sensors are placed high enough
+                to where only static field elements (like the border walls) can be seen by them. For each particle,
+                we estimate what each of the three sensors should measure using raycasting. These predicted distances
+                are then compared against the actual measured data. Particles are assigned a weight based on how well
+                these readings match.
+            </p>
+
+            <h3 class="subheader">Resampling</h3>
+            <p class="text">
+                We systematically resample the particles based on their weights. We favor particles with high weights
+                because they match the sensor data better. Small random offsets are added to resampled particles
+                to maintain positional diversity. The diversity improves the system's robustness because it means that
+                it is more likely for particles to match the robot position no matter what deviations occur.
+            </p>
+
+            <h3 class="subheader">Position Estimation</h3>
+            <p class="text">
+                The weighted average of particle positions informs the MCL position estimate. However, this
+                estimate is too noisy and jittery to directly use, so we keep a position based on dead reckoning
+                that we continuously adjust based on the MCL estimate. The strength of adjustment is determined by
+                the confidence of the MCL estimate. This confidence is approximated by the variance of the particle
+                positions, with a higher variance meaning a lower confidence level.
+            </p>
+
+            <h3 class="subheader">Measurement Filtering</h3>
+            <p class="text">
+                During the autonomous period in head-to-head matches, there are other robots moving around that can be
+                seen by the sensors. To avoid this randomness and variability, if the object that would be seen (either
+                field element or robot) is in an area where other robots can be, then we ignore the measurement for both
+                particles and actual sensors. In practice this means that we are limited to measurements in a single quadrant
+                of the field, but that is enough to have good accuracy. This means that the MCL algorithm is viable for both
+                solo gameplay and head-to-head matches.
+            </p>
+        </section>
+
+        <section class="content project-section">
+            <!-- Results of implementation -->
+            <h2 class="header">Results</h2>
+
+            <h3 class="subheader">Localization Accuracy</h3>
+            <p class="text">
+                The localization algorithm works well even with fewer sensors. An early example of MCL with only
+                a single distance sensor can be seen below.
+            </p>
+            <p class="video">
+                <video width="600" controls>
+                    <source src="../images/montecarlo/montecarlo_onesensor.mp4" type="video/mp4">
+                    Your browser does not support HTML video.
+                </video>
+            </p>
+            <p class="text">
+                With more sensors, the accuracy increases because most of the time at least one sensor is within
+                range of a field element.
+            </p>
+
+            <h3 class="subheader">Comparison with Odometry</h3>
+            <p class="text">
+                When running a one-minute autonomous route with pure odometry, the tracking position required
+                multiple resets (ex. aligning against a wall) to maintain accuracy. By contrast, MCL-integrated
+                tracking required no resets while maintaining a good accuracy. Not needing positional resets
+                frees up time during autonomous routines for more actions and leads to a better overall route.
+                In addition, while updating and resampling the points is more expensive than pure odometry, it
+                does not bog down the processor and has minimal impact on latency.
+            </p>
+            <p class="text">
+                The MCL algorithm also lets us be more confident in our position for short-term tracking. This
+                lets us make quick movements without worrying about drift not being accounted for by the odometry.
+                As a result, we can make quick autonomous routines that cover a lot of ground. Two of our autonomous
+                routines can be seen below.
+            </p>
+            <p class="video">
+                <video width="600" controls>
+                    <source src="../images/montecarlo/auton2.mp4" type="video/mp4">
+                    Your browser does not support HTML video.
+                </video>
+            </p>
+            <p class="video">
+                <video width="600" controls>
+                    <source src="../images/montecarlo/auton1.mp4" type="video/mp4">
+                    Your browser does not support HTML video.
+                </video>
+            </p>
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <p>© 2026 Albert Li</p>
+    </footer>
+
+    <script src="../js/header.js"></script>
+
+</body>
+</html>

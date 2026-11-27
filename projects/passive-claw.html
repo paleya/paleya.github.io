@@ -1,0 +1,163 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="A claw mechanism that could passively grab onto and release game objects.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="../css/style.css">
+
+    <title>Passive Claw | Albert Li</title>
+</head>
+
+<body>
+
+    <div id="header-placeholder"></div>
+
+    <main>
+
+        <section class="content">
+            <p class="text"><a href="../index.html#passive-claw">← Projects</a></p>
+
+            <h1 class="title">Passive Claw</h1>
+            <p class="text">A claw mechanism that could passively grab onto and release game objects.</p>
+        </section>
+
+
+        <section class="content">
+            <h2 class="header">Abstract</h2>
+            <!-- Brief description of project -->
+            <p class="text">
+                This is one of many mechanisms I helped design and create for robotics. During the VEX High Stakes
+                season, one of the most important parts of the game was gaining control of goals. One of these
+                goals starts in the middle of the field between opposing teams, so being able to quickly grab
+                onto it and move it into your own territory is really important. This claw mechanism is
+                unique because it can passively hook onto and release game objects. This means that the entire
+                arm used for this mechanism required only a single pneumatic piston, saving air pressure and weight.
+                It is also really fast for gaining possession of game elements because it doesn't require an active
+                timing to latch onto objects.
+            </p>
+        </section>
+
+        <section class="content project-section">
+            <!-- Background on the project, theoretical understanding, etc. -->
+            <h2 class="header">Background</h2>
+
+            <h3 class="subheader">Game Object</h3>
+            <p class="text">
+                For VEX High Stakes, the goals consist of a stake with a hexagonal base. The base is of interest to
+                us because that is where we are going to grab onto. From above, it has a wide rim with an inner ledge
+                that could potentially be hooked onto. However, the bottom is better because the rim there is narrower,
+                making it easier for something to grab on the inside. An example of the goal can be seen below.
+            </p>
+            <img src="../images/passive-claw/goal.png" alt="" class="small-image">
+
+            <h3 class="subheader">Claw Mechanism</h3>
+            <p class="text">
+                Typically, a claw mechanism for this would consist of two parts: the arm and the claw itself. The arm
+                extends out from the robot so that less distance needs to be traveled to reach the goal. The claw then
+                actively clamps onto the goal once it is in position. This clamp can then be released at a later time to
+                let go of the goal before having the arm unextend to stow itself back inside the robot profile. However,
+                this presents some issues. This design needs two separate pistons for the arm and for the claw, which takes
+                up space, increases weight, and uses more air. In addition, this mechanism is slower: it needs to make sure
+                that the goal is in position before clamping to avoid missing.
+            </p>
+        </section>
+
+        <section class="content project-section">
+            <!-- More in depth about implementation -->
+            <h2 class="header">Methodology</h2>
+
+            <h3 class="subheader">Passive Claw</h3>
+            <p class="text">
+                Instead of using an active claw mechanism, we made it passive. In effect, the claw is always ready to
+                latch onto the goal and just needs the goal to slide in. We chose this design because it is easier for
+                the driver to control in practice (since it doesn't need a separate activation) and allows for faster
+                gameplay. An initial design of this can be seen below.
+            </p>
+            <img src="../images/passive-claw/passivelock.png" alt="" class="small-image">
+            <p class="text">
+                While this is already an improvement from a basic active lock, it doesn't address all of the issues.
+                Importantly, it lacks a way to release the goal without requiring a separate piston, which means that
+                we would still need two pistons for the claw mechanism.
+            </p>
+
+            <h3 class="subheader">Pulley System</h3>
+            <p class="text">
+                The primary innovation of this claw mechanism is the pulley system. Rather than using a separate piston
+                to release the goal, we connect the claw to the arm piston using string and a series of string redirections.
+            </p>
+            <img src="../images/passive-claw/pulleysystem.png" alt="" class="small-image">
+            <p class="text">
+                The entire arm then only relies on a single piston to do everything a normal piston can. By tuning the string
+                tensions carefully, we can make it easier for the piston to release the claw mechanism than it is for it to
+                pull the arm up, letting us release a goal by retracting the arm and backing off from the goal. The arm would stay
+                down due to the goal's weight until it is no longer contacting the goal, allowing it to separate easily. 
+            </p>
+            <p class="small-video">
+                <video width="200" controls>
+                    <source src="../images/passive-claw/doinker-test.mp4" type="video/mp4">
+                    Your browser does not support HTML video.
+                </video>
+            </p>
+
+        </section>
+
+        <section class="content project-section">
+            <!-- Results of implementation -->
+            <h2 class="header">Results</h2>
+
+            <h3 class="subheader">Performance</h3>
+            <p class="text">
+                The claw mechanism is extremely fast and doesn't require waiting for the claw to activate. This
+                means that the autonomous can simply rush the goal as fast as it can and then retreat at full speed,
+                taking the goal away as soon as possible. You can see this in action in the slow-motion below.
+            </p>
+            <p class="video">
+                <video width="800" controls>
+                    <source src="../images/passive-claw/doinker-activate.mp4" type="video/mp4">
+                    Your browser does not support HTML video.
+                </video>
+            </p>
+            <p class="text">
+                The consistency of the claw grab allows us to have a fast autonomous rush and thus leaves more time
+                to do more scoring. In the video below, you can also see the arm used for other functions like
+                clearing the corner of rings because of its flexible nature.
+            </p>
+            <p class="small-video">
+                <video width="200" controls>
+                    <source src="../images/passive-claw/doinker-auto.mp4" type="video/mp4">
+                    Your browser does not support HTML video.
+                </video>
+            </p>
+
+            <h3 class="subheader">Field Test Against Opposing Team</h3>
+            <p class="text">
+                When running this autonomous against other teams, it has never lost in a head-to-head fight. It either
+                wins the goal outright or gets locked in a tug-of-war match with the other team if they are fast enough.
+                The important part is that it does so with a much lighter and flexible design that frees up weight and space
+                for other mechanisms. In the video below, you can see how not having an active claw made the goal grab much
+                faster for us (right) than our opponent (left).
+            </p>
+            <p class="video">
+                <video width="800" controls>
+                    <source src="../images/passive-claw/doinker-race.mp4" type="video/mp4">
+                    Your browser does not support HTML video.
+                </video>
+            </p>
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <p>© 2026 Albert Li</p>
+    </footer>
+
+    <script src="../js/header.js"></script>
+
+</body>
+</html>

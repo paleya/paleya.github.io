@@ -14,6 +14,7 @@
     <link rel="stylesheet" href="css/style.css">
 
     <title>Home | Albert Li</title>
+    <a id="home"></a>
 </head>
 
 <body>
@@ -25,65 +26,87 @@
         <!-- Introduction -->
         <section class="content home-intro">
 
-            <h1 class="home-title">Hello! I'm Albert Li.</h1>
-
             <p class="intro">
-                I'm currently a student at Harvey Mudd College and am planning on majoring in Engineering.
+                Hello! I'm currently a student at Harvey Mudd College and am planning on majoring in Engineering.
                 Outside of classes, I'm part of the Mudd Amateur Rocketry Team, MuddSub, and am working as
                 a research volunteer for the college's Very Large Scale Integration Design Lab.
             </p>
 
         </section>
 
-        <section class="content home-section">
-
-            <h2 class="header">Interests</h2>
-
-            <p class="text">
-                A few subjects and activities that I enjoy exploring include:
-            </p>
-
-            <ul class="likes-list">
-                <li>Silicon engineering</li>
-                <li>Control systems</li>
-                <li>Reading science fiction and fantasy</li>
-                <li>Playing piano</li>
-            </ul>
-
-        </section>
-
         
-        <section class="content home-section">
-
+        <section class="content">
+            <a id="projects"></a>
             <h2 class="header">Projects</h2>
 
-            <p class="text">
-                You can see my current and past projects
-                <a href="projects.html">here</a>!
-            </p>
+            <div class="project-links">
+
+                <a id="montecarlo"></a>
+                <a href="projects/montecarlo.html" class="project-link">
+                    <span class="project-name">Monte Carlo Localization</span>
+                    <span class="project-description">A live localization algorithm I implemented for VEX robotics.</span>
+                </a>
+
+                <a id="l1rocket"></a>
+                <a href="projects/l1rocket.html" class="project-link">
+                    <span class="project-name">L1 Rocket</span>
+                    <span class="project-description">A rocket successfully built and launched for a Level 1 certification.</span>
+                </a>
+
+                <a id="passive-claw"></a>
+                <a href="projects/passive-claw.html" class="project-link">
+                    <span class="project-name">Passive Claw</span>
+                    <span class="project-description">A claw mechanism that could passively grab onto and release game objects.</span>
+                </a>
+
+                <a id="holobeat"></a>
+                <a href="projects/holobeat.html" class="project-link">
+                    <span class="project-name">HoloBeat</span>
+                    <span class="project-description">A Java-based neural network that automatically plays the fishing minigame in Holocure.</span>
+                </a>
+
+                <a id="coverfloat"></a>
+                <a href="https://github.com/cover-float/cover-float" target="_blank" rel="noopener noreferrer" class="project-link">
+                    <span class="project-name">CoverFloat</span>
+                    <span class="project-description">Functional coverage points in SystemVerilog for the IBM Floating-Point test suite.</span>
+                </a>
+                
+                <a id="jotto"></a>
+                <a href="projects/jotto.html" class="project-link">
+                    <span class="project-name">Jotto Solver</span>
+                    <span class="project-description">A Java-based solver for the word game Jotto, using information theory.</span>
+                </a>
+
+                <a href="index.html#projects" class="project-link">
+                    <span class="project-name">And more to come!</span>
+                </a>
+                
+            </div>
+            <!-- to add: monte carlo localization, tracking/pid, general robotics-->
 
         </section>
 
-        <section class="content home-section">
-            <h1 class="header">Connect</h1>
-            <p class="text">Feel free to reach out for anything!</p>
+        <br>
 
+        <section class="content">
+            <a id="connect"></a>
+            <h1 class="header">Contact Information</h1>
             <div class="contact-links">
                 <a class="contact-link"
                     href="#"
                     onclick="this.href='mailto:' + 'li_albert' + '@' + 'outlook.com'">
 
-                        <img src="images/email.png" alt="" class="contact-icon">
+                        <img src="images/contacts/email.png" alt="" class="contact-icon">
                         <span class="contact-name">Email</span>
                 </a>
 
                 <a href="https://github.com/paleya" class="contact-link" target="_blank" rel="noopener noreferrer">
-                    <img src="images/github.png" alt="" class="contact-icon">
+                    <img src="images/contacts/github.png" alt="" class="contact-icon">
                     <span class="contact-name">GitHub</span>
                 </a>
 
                 <a href="https://www.linkedin.com/in/albert-s-li" class="contact-link" target="_blank" rel="noopener noreferrer">
-                    <img src="images/linkedin.png" alt="" class="contact-icon">
+                    <img src="images/contacts/linkedin.png" alt="" class="contact-icon">
                     <span class="contact-name">LinkedIn</span>
                 </a>
             </div>
